@@ -1,0 +1,625 @@
+# Enhanced Resume Portfolio Website (Education & Experience Focused)
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arpi N. | Product Leadership Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#07111f;
+      color:#ffffff;
+      overflow-x:hidden;
+      line-height:1.7;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#7c3aed;
+      filter:blur(160px);
+      top:-100px;
+      right:-120px;
+      opacity:0.45;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:450px;
+      height:450px;
+      background:#06b6d4;
+      filter:blur(170px);
+      bottom:-120px;
+      left:-120px;
+      opacity:0.35;
+      z-index:-1;
+    }
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(7,17,31,0.75);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-container{
+      width:90%;
+      max-width:1250px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:1.7rem;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:28px;
+    }
+
+    .nav-links a{
+      color:#d7e0ea;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s ease;
+    }
+
+    .nav-links a:hover{
+      color:#ffffff;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:120px 8%;
+    }
+
+    .hero-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:60px;
+      max-width:1300px;
+      width:100%;
+    }
+
+    .hero-text h1{
+      font-size:4.5rem;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .gradient-text{
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero-text h2{
+      color:#cbd5e1;
+      font-size:1.3rem;
+      font-weight:500;
+      margin-bottom:20px;
+    }
+
+    .hero-text p{
+      color:#b9c5d3;
+      font-size:1.05rem;
+      margin-bottom:35px;
+      max-width:650px;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s ease;
+      display:inline-block;
+    }
+
+    .primary-btn{
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+      color:white;
+    }
+
+    .primary-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 15px 40px rgba(124,58,237,0.35);
+    }
+
+    .secondary-btn{
+      border:1px solid rgba(255,255,255,0.15);
+      color:white;
+      background:rgba(255,255,255,0.04);
+    }
+
+    .secondary-btn:hover{
+      background:rgba(255,255,255,0.08);
+    }
+
+    .hero-image{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .hero-image img{
+      width:420px;
+      height:420px;
+      object-fit:cover;
+      border-radius:30px;
+      border:4px solid rgba(255,255,255,0.1);
+      box-shadow:0 30px 80px rgba(0,0,0,0.45);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0px);}
+      50%{transform:translateY(-15px);}
+    }
+
+    section{
+      padding:110px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:3rem;
+      margin-bottom:70px;
+      font-weight:700;
+    }
+
+    .experience-grid{
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      gap:35px;
+    }
+
+    .experience-card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:40px;
+      border-radius:28px;
+      transition:0.35s ease;
+      backdrop-filter:blur(12px);
+    }
+
+    .experience-card:hover{
+      transform:translateY(-8px);
+      border-color:#8b5cf6;
+    }
+
+    .experience-header{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .experience-header h3{
+      font-size:1.5rem;
+      margin-bottom:6px;
+    }
+
+    .experience-header span{
+      color:#06b6d4;
+      font-weight:500;
+    }
+
+    .experience-card ul{
+      margin-top:15px;
+      padding-left:20px;
+      color:#d8e3ee;
+    }
+
+    .experience-card li{
+      margin-bottom:12px;
+    }
+
+    .education-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .education-card{
+      background:rgba(255,255,255,0.05);
+      padding:35px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.3s ease;
+    }
+
+    .education-card:hover{
+      transform:translateY(-8px);
+      border-color:#06b6d4;
+    }
+
+    .education-card h3{
+      margin-bottom:10px;
+      font-size:1.4rem;
+    }
+
+    .education-card p{
+      color:#c8d3df;
+    }
+
+    .skills-wrapper{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      flex-wrap:wrap;
+      gap:18px;
+      justify-content:center;
+    }
+
+    .skill{
+      padding:14px 22px;
+      border-radius:50px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.3s ease;
+    }
+
+    .skill:hover{
+      background:linear-gradient(to right,#8b5cf6,#06b6d4);
+    }
+
+    .achievements{
+      max-width:1100px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .achievement-card{
+      background:rgba(255,255,255,0.05);
+      padding:30px;
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,0.08);
+      text-align:center;
+    }
+
+    footer{
+      text-align:center;
+      padding:45px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#9fb0c2;
+    }
+
+    @media(max-width:900px){
+
+      .hero-container{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:3.2rem;
+      }
+
+      .hero-image img{
+        width:320px;
+        height:320px;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .experience-header{
+        flex-direction:column;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">Arpi N.</div>
+
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#achievements">Achievements</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div class="hero-text">
+
+        <h1>
+          Product & Delivery
+          <span class="gradient-text">Leader</span>
+        </h1>
+
+        <h2>
+          LinkedIn Top Product Management Voice • Product Mentor • Strategic Product Leader
+        </h2>
+
+        <p>
+          Outcome-oriented Product Leader with 15+ years of experience delivering
+          scalable B2B and B2C digital products across SaaS, CRM, CMS, enterprise
+          platforms, and mobile ecosystems. Proven expertise in product strategy,
+          agile delivery, customer experience, experimentation, and leading
+          high-performing cross-functional teams globally.
+        </p>
+
+        <div class="buttons">
+          <a href="#experience" class="btn primary-btn">View Experience</a>
+          <a href="https://www.linkedin.com/in/arpinarula/" target="_blank" class="btn secondary-btn">
+            LinkedIn Profile
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+        <img src="img_8503-1.webp" alt="Arpi N">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="experience">
+
+    <h2 class="section-title gradient-text">Professional Experience</h2>
+
+    <div class="experience-grid">
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div>
+            <h3>Product Owner — Sky New Zealand</h3>
+            <span>Auckland, New Zealand</span>
+          </div>
+          <span>2024 – Present</span>
+        </div>
+
+        <ul>
+          <li>Leading customer journey optimization initiatives improving engagement, conversions, and digital experiences.</li>
+          <li>Driving product lifecycle management from strategy and discovery to launch and post-release iterations.</li>
+          <li>Collaborating with stakeholders, engineering, and business leadership to align product vision with measurable outcomes.</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div>
+            <h3>Product Manager | Product Owner — Stuff</h3>
+            <span>Auckland, New Zealand</span>
+          </div>
+          <span>2023 – 2024</span>
+        </div>
+
+        <ul>
+          <li>Managed full product lifecycle from discovery to launch across high-impact digital media products.</li>
+          <li>Delivered multiple successful launches driving acquisition, engagement, and revenue growth.</li>
+          <li>Created PRDs, epics, acceptance criteria, and delivery strategies for agile squads.</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div>
+            <h3>Product Manager — REINZ</h3>
+            <span>Auckland, New Zealand</span>
+          </div>
+          <span>2021 – 2023</span>
+        </div>
+
+        <ul>
+          <li>Revamped REINZ digital platforms including branding, design, site architecture, and legal alignment.</li>
+          <li>Led a cross-functional team of engineers, vendors, and support teams to deliver researched features.</li>
+          <li>Launched benchmarking applications increasing engagement and reporting efficiency at scale.</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div>
+            <h3>Product Lead (Quality) — Vector Limited</h3>
+            <span>Auckland, New Zealand</span>
+          </div>
+          <span>2019 – 2021</span>
+        </div>
+
+        <ul>
+          <li>Led enterprise-scale Salesforce initiatives including AEMO B2B, CT Metering, and service delivery programs.</li>
+          <li>Mentored agile delivery squads and improved product quality through structured delivery and QA practices.</li>
+          <li>Introduced BDD acceptance criteria and improved automation efficiency across the organization.</li>
+        </ul>
+      </div>
+
+      <div class="experience-card">
+        <div class="experience-header">
+          <div>
+            <h3>Earlier Career Experience</h3>
+            <span>India</span>
+          </div>
+          <span>2010 – 2018</span>
+        </div>
+
+        <ul>
+          <li>Senior Analyst III — Wells Fargo</li>
+          <li>Associate Consultant — ITC Infotech</li>
+          <li>Senior Delivery Software Engineer — Mphasis</li>
+          <li>Co-Founder — Poudle Mindfulness</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="education">
+
+    <h2 class="section-title gradient-text">Education</h2>
+
+    <div class="education-grid">
+
+      <div class="education-card">
+        <h3>Stanford University</h3>
+        <p>
+          Certificate in Product Management (2023)
+        </p>
+      </div>
+
+      <div class="education-card">
+        <h3>Auckland University of Technology</h3>
+        <p>
+          Postgraduate Studies in Computer and Information Sciences (2018 – 2019)
+        </p>
+      </div>
+
+      <div class="education-card">
+        <h3>Kanpur Institute of Technology</h3>
+        <p>
+          Bachelor of Technology (B.Tech.) in Computer Science (2006 – 2010)
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="skills">
+
+    <h2 class="section-title gradient-text">Skills & Expertise</h2>
+
+    <div class="skills-wrapper">
+
+      <div class="skill">Product Management</div>
+      <div class="skill">Agile & Scrum</div>
+      <div class="skill">Product Strategy</div>
+      <div class="skill">Salesforce CRM</div>
+      <div class="skill">Customer Experience</div>
+      <div class="skill">Data Analytics</div>
+      <div class="skill">Looker Studio</div>
+      <div class="skill">Google Analytics</div>
+      <div class="skill">Figma</div>
+      <div class="skill">Experimentation</div>
+      <div class="skill">Stakeholder Management</div>
+      <div class="skill">Leadership</div>
+      <div class="skill">CMS Platforms</div>
+      <div class="skill">Delivery Management</div>
+
+    </div>
+
+  </section>
+
+  <section id="achievements">
+
+    <h2 class="section-title gradient-text">Achievements & Recognition</h2>
+
+    <div class="achievements">
+
+      <div class="achievement-card">
+        <h3>LinkedIn Top Product Management Voice</h3>
+        <p>
+          Recognized in April 2024 for thought leadership and contribution to the Product Management community.
+        </p>
+      </div>
+
+      <div class="achievement-card">
+        <h3>Product Mentor</h3>
+        <p>
+          Mentoring aspiring Product Managers through Topmate and industry communities.
+        </p>
+      </div>
+
+      <div class="achievement-card">
+        <h3>Published Author</h3>
+        <p>
+          Published research on Artificial Intelligence in Robotics Software and Healthcare.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Arpi N. — Product Leadership Portfolio Website
+  </footer>
+
+  <script>
+
+    const animatedItems = document.querySelectorAll('.experience-card, .education-card, .achievement-card');
+
+    const revealItems = () => {
+      animatedItems.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 80){
+          item.style.opacity = 1;
+          item.style.transform = 'translateY(0px)';
+        }
+      });
+    }
+
+    animatedItems.forEach(item => {
+      item.style.opacity = 0;
+      item.style.transform = 'translateY(40px)';
+      item.style.transition = 'all 0.8s ease';
+    });
+
+    window.addEventListener('scroll', revealItems);
+    revealItems();
+
+  </script>
+
+</body>
+</html>
